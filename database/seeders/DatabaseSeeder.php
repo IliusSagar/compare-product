@@ -9,6 +9,7 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
+    
 
     /**
      * Seed the application's database.
@@ -16,6 +17,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
+        $this->call(ProductSeeder::class);
 
         User::factory()->create([
             'name' => 'Test User',
